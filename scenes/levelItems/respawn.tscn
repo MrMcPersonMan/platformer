@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cpev2uvttfkr6"]
+
+[ext_resource type="Script" uid="uid://s3812ln3s0s0" path="res://scripts/levelItems/respawn.gd" id="1_grv7o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grv7o"]
+
+[node name="respawn" type="Area2D" unique_id=287192087]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_grv7o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1812492139]
+shape = SubResource("RectangleShape2D_grv7o")

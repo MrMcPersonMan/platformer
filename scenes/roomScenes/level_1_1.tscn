@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cumynm3ebnaq2"]
+
+[ext_resource type="PackedScene" uid="uid://c7h5by6lhl0r5" path="res://scenes/subroomscenes/room_1_1_1.tscn" id="1_rxuyo"]
+[ext_resource type="PackedScene" uid="uid://dr8pqgfc8e7yi" path="res://scenes/subroomscenes/room_1_1_2.tscn" id="2_v53ir"]
+
+[node name="level1-1" type="Node2D" unique_id=1454436463]
+process_mode = 1
+
+[node name="room1_1_1" parent="." unique_id=907599464 instance=ExtResource("1_rxuyo")]
+
+[node name="room1_1_2" parent="." unique_id=1934154289 instance=ExtResource("2_v53ir")]

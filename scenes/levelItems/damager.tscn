@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://n7a4nlwa2hif"]
+
+[ext_resource type="Script" uid="uid://32snxo4broaq" path="res://scripts/levelItems/damager.gd" id="1_n6lx6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n6lx6"]
+
+[node name="damager" type="Area2D" unique_id=287192087]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_n6lx6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1812492139]
+shape = SubResource("RectangleShape2D_n6lx6")

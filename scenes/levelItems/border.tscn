@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://fbfxgyd04v3b"]
+
+[ext_resource type="Script" uid="uid://cbli0u15hduue" path="res://scripts/levelItems/border.gd" id="1_wqdf4"]
+
+[node name="border" type="ReferenceRect" unique_id=1083540777]
+offset_left = -52.0
+offset_top = -41.0
+offset_right = 86.0
+offset_bottom = 65.0
+border_width = 4.0
+script = ExtResource("1_wqdf4")

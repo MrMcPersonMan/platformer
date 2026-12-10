@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cenmungbwg32h"]
+
+[ext_resource type="Script" uid="uid://bl5bne7315my6" path="res://scripts/states/state_machine.gd" id="1_nitaa"]
+[ext_resource type="Script" uid="uid://djjqd51rm055u" path="res://scripts/states/animationState.gd" id="2_xeejf"]
+[ext_resource type="Script" uid="uid://0xt5gbn761bp" path="res://scripts/states/randomStateTransition.gd" id="3_r7ox3"]
+[ext_resource type="Script" uid="uid://drpsei33mjtuc" path="res://scripts/states/state.gd" id="4_i68v5"]
+[ext_resource type="Script" uid="uid://do6oj2w3td42c" path="res://scripts/states/stateTransition.gd" id="4_tw8eu"]
+[ext_resource type="Script" uid="uid://cw24re76rbs22" path="res://scripts/animation_player.gd" id="6_yxfq3"]
+
+[sub_resource type="Resource" id="Resource_yxfq3"]
+script = ExtResource("3_r7ox3")
+options = Dictionary[String, int]({
+"one": 1,
+"two": 2
+})
+metadata/_custom_type_script = "uid://0xt5gbn761bp"
+
+[sub_resource type="Resource" id="Resource_i68v5"]
+script = ExtResource("4_tw8eu")
+metadata/_custom_type_script = "uid://do6oj2w3td42c"
+
+[sub_resource type="Animation" id="Animation_xeejf"]
+resource_name = "WFER"
+
+[sub_resource type="Animation" id="Animation_r7ox3"]
+resource_name = "d"
+
+[sub_resource type="Animation" id="Animation_tw8eu"]
+resource_name = "qowud"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i68v5"]
+_data = {
+&"WFER": SubResource("Animation_xeejf"),
+&"d": SubResource("Animation_r7ox3"),
+&"qowud": SubResource("Animation_tw8eu")
+}
+
+[node name="Node" type="Node" unique_id=1262053043]
+
+[node name="State_Machine" type="Node" parent="." unique_id=232036860 node_paths=PackedStringArray("currentState")]
+script = ExtResource("1_nitaa")
+currentState = NodePath("AnimatedState")
+metadata/_custom_type_script = "uid://bl5bne7315my6"
+
+[node name="AnimatedState" type="Node" parent="State_Machine" unique_id=1980493690 node_paths=PackedStringArray("animator", "scriptNode")]
+script = ExtResource("2_xeejf")
+startAnimation = "WFER"
+mainAnimation = "d"
+myName = "animer"
+processName = "anim1"
+endName = "anotherone"
+onFinish = SubResource("Resource_yxfq3")
+animator = NodePath("../../AnimationPlayer")
+scriptNode = NodePath("../../AnimationPlayer")
+metadata/_custom_type_script = "uid://djjqd51rm055u"
+
+[node name="State" type="Node" parent="State_Machine" unique_id=500438278 node_paths=PackedStringArray("scriptNode")]
+script = ExtResource("4_i68v5")
+scriptNode = NodePath(".")
+processName = "next"
+onFinish = SubResource("Resource_i68v5")
+metadata/_custom_type_script = "uid://drpsei33mjtuc"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=305397007]
+libraries/ = SubResource("AnimationLibrary_i68v5")
+script = ExtResource("6_yxfq3")

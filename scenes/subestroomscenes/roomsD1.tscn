@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c6nm30jo4pccq"]
+
+[ext_resource type="Script" uid="uid://dg24x4gq7ucfi" path="res://scripts/levelManagers/rooms.gd" id="1_dhdld"]
+[ext_resource type="PackedScene" uid="uid://fbfxgyd04v3b" path="res://scenes/levelItems/border.tscn" id="2_dhdld"]
+
+[node name="baseRooms1" type="Node2D" unique_id=26277245]
+script = ExtResource("1_dhdld")
+
+[node name="border" parent="." unique_id=1083540777 instance=ExtResource("2_dhdld")]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 3027.0
+offset_bottom = 2451.0
+border_width = 20.0

@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://dve8hfghfvdfr"]
+
+[ext_resource type="Script" uid="uid://d2bbyl4h8p25o" path="res://scripts/player/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dwpki85ptsck5" path="res://scripts/player/health_system.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://cr2k585d7gvrw" path="res://scripts/player/playerPhysics.gd" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://c66drml38s4oh" path="res://scripts/player/normalState.gd" id="3_smehm"]
+[ext_resource type="Script" uid="uid://b3clv7b0wh3ro" path="res://scripts/player/abilities.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://cuoubdevklg4" path="res://scripts/player/bouncingState.gd" id="4_smehm"]
+[ext_resource type="Script" uid="uid://cnlh0ryk3sx4q" path="res://scripts/player/camera.gd" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://b1qpcnmt6nnt" path="res://scripts/states/SimpleStateTransition.gd" id="5_ur7pv"]
+[ext_resource type="Script" uid="uid://cd61n2lhphmv3" path="res://scripts/player/playerAnimator.gd" id="6_tuyoq"]
+[ext_resource type="Script" uid="uid://vebxjivxyw08" path="res://scripts/player/bounce_2.gd" id="6_y4r1p"]
+[ext_resource type="Script" uid="uid://wlwyo7i2fm4o" path="res://scenes/input.gd" id="9_d2wvv"]
+[ext_resource type="Shader" uid="uid://dcd2i8miofwj1" path="res://scenes/circle.tres" id="10_3v2ag"]
+
+[sub_resource type="Resource" id="Resource_y4r1p"]
+script = ExtResource("5_ur7pv")
+nextState = "normal"
+metadata/_custom_type_script = "uid://b1qpcnmt6nnt"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
+radius = 4.472136
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jej6c"]
+shader = ExtResource("10_3v2ag")
+
+[sub_resource type="Gradient" id="Gradient_f1ej7"]
+colors = PackedColorArray(0, 0, 1, 1, 0.19607843, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oprun"]
+gradient = SubResource("Gradient_f1ej7")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="SeparationRayShape2D" id="SeparationRayShape2D_4flbx"]
+length = 0.79610324
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("animator:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fjrip"]
+_data = {
+&"RESET": SubResource("Animation_qlg0r")
+}
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=969055495 node_paths=PackedStringArray("physics", "health", "animator", "camera", "ray")]
+process_mode = 1
+floor_stop_on_slope = false
+floor_constant_speed = true
+floor_block_on_wall = false
+script = ExtResource("1_4flbx")
+physics = NodePath("physicsState")
+health = NodePath("health system")
+animator = NodePath("AnimationPlayer")
+camera = NodePath("Camera2D")
+ray = NodePath("RayCast2D")
+
+[node name="physicsState" type="Node" parent="." unique_id=212146882 node_paths=PackedStringArray("body", "currentState")]
+script = ExtResource("2_qhqgy")
+body = NodePath("..")
+currentState = NodePath("normal")
+type = 1
+metadata/_custom_type_script = "uid://bl5bne7315my6"
+
+[node name="normal" type="Node" parent="physicsState" unique_id=1230690400 node_paths=PackedStringArray("scriptNode")]
+script = ExtResource("3_smehm")
+scriptNode = NodePath(".")
+processName = "defaultProcess"
+endName = "floorTime"
+metadata/_custom_type_script = "uid://drpsei33mjtuc"
+
+[node name="bouncing" type="Node" parent="physicsState" unique_id=942467672 node_paths=PackedStringArray("scriptNode")]
+script = ExtResource("4_smehm")
+time = 1000.0
+type = 0
+scriptNode = NodePath(".")
+processName = "bouncing"
+startName = "bounceinit"
+endName = "endFunc"
+onFinish = SubResource("Resource_y4r1p")
+metadata/_custom_type_script = "uid://bwmaprmat1jki"
+
+[node name="bounce2" type="Node" parent="physicsState" unique_id=1823980008 node_paths=PackedStringArray("scriptNode")]
+script = ExtResource("6_y4r1p")
+time = 4.425
+type = 0
+scriptNode = NodePath(".")
+processName = "bouncing"
+startName = "bounceinit"
+metadata/_custom_type_script = "uid://drpsei33mjtuc"
+
+[node name="health system" type="Node" parent="." unique_id=1184504718 node_paths=PackedStringArray("collisionShape")]
+script = ExtResource("2_g2els")
+collisionShape = NodePath("../Area2D")
+
+[node name="abilities" type="Node" parent="." unique_id=2052569670]
+script = ExtResource("4_dqkch")
+
+[node name="input" type="Node" parent="." unique_id=1757595356]
+script = ExtResource("9_d2wvv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=958610098]
+shape = SubResource("CircleShape2D_hqtel")
+
+[node name="animator" type="Node2D" parent="." unique_id=645926207]
+
+[node name="rotater" type="Marker2D" parent="animator" unique_id=944806601]
+
+[node name="Polygon2D" type="Polygon2D" parent="animator/rotater" unique_id=1243597197]
+material = SubResource("ShaderMaterial_jej6c")
+texture = SubResource("GradientTexture2D_oprun")
+texture_offset = Vector2(50, 50)
+polygon = PackedVector2Array(50, -50, -50, -50, -50, 50, 50, 50)
+uv = PackedVector2Array(50, -50, -50, -50, -50, 50, 50, 50)
+
+[node name="Polygon2D2" type="Polygon2D" parent="animator/rotater" unique_id=687884742]
+position = Vector2(-24.34367, -27.343672)
+scale = Vector2(0.24031004, 0.24031004)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(76.333336, 33.333336, 64.333336, 63.333336, 33.333336, 76.333336, 2.3333359, 63.333336, -9.666664, 33.333336, 3.333334, 2.3333359, 33.333336, -9.666664, 64.333336, 3.3333359)
+uv = PackedVector2Array(-190.66666, 4.6666718, -229.33331, -18, -146.66666, -60.666664, -45.333313, -38, -40, 2)
+
+[node name="Polygon2D3" type="Polygon2D" parent="animator/rotater" unique_id=1746921490]
+position = Vector2(9.656329, -27.343672)
+scale = Vector2(0.24031004, 0.24031004)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(76.333336, 33.333336, 64.333336, 63.333336, 33.333336, 76.333336, 2.3333359, 63.333336, -9.666664, 33.333336, 3.333334, 2.3333359, 33.333336, -9.666664, 64.333336, 3.3333359)
+uv = PackedVector2Array(-190.66666, 4.6666718, -229.33331, -18, -146.66666, -60.666664, -45.333313, -38, -40, 2)
+
+[node name="speed visualiser" type="Node2D" parent="." unique_id=916895400]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="speed visualiser" unique_id=1786836703]
+scale = Vector2(10, 1)
+shape = SubResource("SeparationRayShape2D_4flbx")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1687947270]
+collision_layer = 4
+collision_mask = 2
+input_pickable = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=615652979]
+shape = SubResource("CircleShape2D_hqtel")
+one_way_collision_margin = 0.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1456304308]
+process_mode = 3
+position_smoothing_enabled = true
+drag_vertical_enabled = true
+editor_draw_drag_margin = true
+script = ExtResource("5_qlg0r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=46516163 node_paths=PackedStringArray("sprite", "rotator", "speedVisualizer")]
+libraries/ = SubResource("AnimationLibrary_fjrip")
+script = ExtResource("6_tuyoq")
+sprite = NodePath("../animator")
+rotator = NodePath("../animator/rotater")
+speedVisualizer = NodePath("../speed visualiser")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=2047555115]
+target_position = Vector2(-91, 153)

@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://y3xa7dbhlmt5"]
+
+[ext_resource type="Script" uid="uid://g2xt13o5d72j" path="res://scripts/transitionManager.gd" id="1_vp66p"]
+
+[sub_resource type="Animation" id="Animation_v62jg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Polygon2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-27, -217)]
+}
+
+[sub_resource type="Animation" id="Animation_8wy5d"]
+resource_name = "respawn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.56666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Polygon2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.56666666, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-27, -217), Vector2(-27, 1000)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.56666666, 1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"updatelevel"
+}, {
+"args": [],
+"method": &"unpause"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f1np8"]
+_data = {
+&"RESET": SubResource("Animation_v62jg"),
+&"respawn": SubResource("Animation_8wy5d")
+}
+
+[node name="transitioner" type="CanvasLayer" unique_id=497266615]
+process_mode = 3
+script = ExtResource("1_vp66p")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=320831175]
+libraries/ = SubResource("AnimationLibrary_f1np8")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=597651106]
+position = Vector2(-27, -217)
+color = Color(0, 0, 0, 0)
+polygon = PackedVector2Array(1393, -170, 1393, 986, 27, 984, 28, -177, 688, 202)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dg7dij5vxl23r"]
+
+[ext_resource type="Script" uid="uid://dj6kc5knnev0u" path="res://scripts/levelManagers/room_spawner.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dve8hfghfvdfr" path="res://scenes/player.tscn" id="2_lquwl"]
+[ext_resource type="AudioStream" uid="uid://luyyfuobi334" path="res://assets/audio/video game music.mp3" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://y3xa7dbhlmt5" path="res://scenes/transitioner.tscn" id="5_tbgi4"]
+
+[node name="main" type="Node2D" unique_id=1060084663]
+
+[node name="roomSpawner" type="Node2D" parent="." unique_id=1274351500]
+process_mode = 3
+script = ExtResource("1_jyhfs")
+
+[node name="CharacterBody2D" parent="." unique_id=969055495 instance=ExtResource("2_lquwl")]
+position = Vector2(341, 302)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=527317852]
+process_mode = 3
+stream = ExtResource("4_jyhfs")
+autoplay = true
+mix_target = 1
+
+[node name="transitioner" parent="." unique_id=497266615 instance=ExtResource("5_tbgi4")]

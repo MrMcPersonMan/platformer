@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://di1r6q87hmvgq"]
+
+[ext_resource type="Script" uid="uid://bcb1fpugovrk" path="res://scripts/levelItems/room_transition.gd" id="1_amjp8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3hj6c"]
+size = Vector2(1, 1)
+
+[node name="room transition" type="Area2D" unique_id=1118369183]
+scale = Vector2(20, 20)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_amjp8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1952630697]
+shape = SubResource("RectangleShape2D_3hj6c")

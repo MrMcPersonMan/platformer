@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ds45fo5xc8qwt"]
+
+[ext_resource type="Texture2D" uid="uid://culvyd6iddmuw" path="res://assets/art/pixilart-sprite.png" id="1_7mtxr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7mtxr"]
+texture = ExtResource("1_7mtxr")
+texture_region_size = Vector2i(128, 128)
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_m4ons"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_7mtxr")
+
+[node name="TileMapLayer" type="TileMapLayer" unique_id=917905007]
+scale = Vector2(0.538, 0.538)
+tile_set = SubResource("TileSet_m4ons")
