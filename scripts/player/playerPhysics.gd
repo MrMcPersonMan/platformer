@@ -19,8 +19,8 @@ var switchJumpTime:float = 0
 var abilities:Dictionary = {"dJump":false,"sJump":true,"cJump":false}
 var usedDoubleJump := false
 var usedSwitchJump := false
-var onFloorTime = 0
-var onFloor = false
+var onFloorTime:float = 0
+var onFloor := false
 var velocity:Vector2 = Vector2.ZERO:
 	set(value):
 		D.p(self,"velocity is now: ",value)

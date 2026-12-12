@@ -1,14 +1,24 @@
 @warning_ignore_start("missing_tool")
 extends State
+class_name NormalPhysicsState
 
 var physics:PhysicsManager
 var body:Player
 
 var velocity:Vector2:
 	set(value):
-		physics.velocity = velocity
+		physics.velocity = value
 	get():
 		return physics.velocity
+
+func bounce(collisionData:KinematicCollision2D) -> void:
+	var normal = collisionData.get_normal()
+	var newVel = velocity - (velocity.dot(normal)) * (1+physics.bouncyness) * normal
+	D.p(self,"bouncing, changing vel from ",velocity," to ",newVel)
+	velocity = newVel
+	var remainder = collisionData.get_remainder() - (collisionData.get_remainder().dot(normal)) * (1+physics.bouncyness) * normal
+	D.p(self,"remaining distance was ",collisionData.get_remainder()," now ",remainder)
+	body.move_and_collide(remainder)
 
 func _ready() -> void:
 	super()
@@ -23,9 +33,7 @@ func defaultProcess() -> void:
 	if abs(velocity.y) <= 5:
 		velocity.y = 0
 	if physics.collisionData:
-		D.p(self,"setting state to bouncein")
-		physics.setState("bouncing")
-		return
+		bounce(physics.collisionData)
 	floorTime()
 	
 	if physics.onFloor:
