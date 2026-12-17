@@ -11,7 +11,12 @@ var velocity:Vector2:
 	get():
 		return physics.velocity
 
+func changeSignalDict(action:Data.action,allowed:Data.inputAllowed) -> Dictionary[Data.action,Data.inputAllowed]:
+	return {action:allowed}
+
 func bounce(collisionData:KinematicCollision2D) -> void:
+	physics.actionAllowedChanged.emit(changeSignalDict(Data.action.JUMP,Data.inputAllowed.ALLOWED))
+	physics.actionAllowedChanged.emit(changeSignalDict(Data.action.JUMP,Data.inputAllowed.NOT_ALLOWED))
 	var normal = collisionData.get_normal()
 	var newVel = velocity - (velocity.dot(normal)) * (1+physics.bouncyness) * normal
 	D.p(self,"bouncing, changing vel from ",velocity," to ",newVel)

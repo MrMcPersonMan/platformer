@@ -1,6 +1,6 @@
 extends Node
 
-var blockList := [PhysicsManager]
+var blockList := [PhysicsManager,NormalPhysicsState]
 
 func p(object:Node,...args:Array) -> bool:
 	for item in blockList:

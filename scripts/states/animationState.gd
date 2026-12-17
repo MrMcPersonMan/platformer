@@ -58,7 +58,7 @@ func _validate_property(property: Dictionary) -> void:
 		property.hint = PROPERTY_HINT_ENUM
 		property.hint_string = hint_string
 
-func _begin():
+func _begin(..._args):
 	super()
 	animator.play(startAnimation)
 	awaitingSetup = (type==0)

@@ -14,6 +14,8 @@ static var up_direction = Vector2(0,-1)
 
 var animData:PlayerData
 
+var input:Callable
+
 var collisionData:KinematicCollision2D
 var switchJumpTime:float = 0
 var abilities:Dictionary = {"dJump":false,"sJump":true,"cJump":false}
@@ -29,7 +31,10 @@ var velocity:Vector2 = Vector2.ZERO:
 		D.p(self,"outputting velocity as: ",velocity)
 		return velocity
 signal action
+@warning_ignore("unused_signal")
 signal data(anim:PlayerData)
+@warning_ignore("unused_signal")
+signal actionAllowedChanged(data:Dictionary[Data.action,Data.inputAllowed])
 #endregion
 
 #region calc
@@ -48,7 +53,7 @@ static func _calcDownAccel(vel:Vector2)->float:
 
 #region calc bool (can)
 func _canSJump()->bool:
-	return Input.is_action_just_pressed("sJump") \
+	return Input.is_action_just_pressed("airBounce") \
 	and abilities["sJump"] \
 	and not usedSwitchJump \
 	and abs(velocity.x) > 200
@@ -70,7 +75,7 @@ func handleSJump()->void:
 		return
 		
 	usedSwitchJump = true
-	action.emit(Data.action.sJump)
+	action.emit(Data.action.BOUNCE)
 	velocity.x *= -2
 	velocity.y = min(jumpSpeed,velocity.y + jumpSpeed)
 	switchJumpTime = 0
@@ -80,18 +85,18 @@ func handleFriction()->void:
 		velocity *= 0.9
 
 func handleJump()->void:
-	if not Input.is_action_just_pressed("jump"):
+	if not input.call(Data.action.JUMP):
 		return
+	
+	print("exucuting jumping")
+	action.emit(Data.action.JUMP)
+	velocity.y = PhysicsManager._calcJumpSpeed(velocity)
+	return
 		
-	if onFloorTime <= 0.2:
-		action.emit(Data.action.jump)
-		velocity.y = PhysicsManager._calcJumpSpeed(velocity)
-		return
-		
-	if _canDJump():
-		usedDoubleJump = true
-		velocity.y = jumpSpeed
-		action.emit(Data.action.dJump)
+	#if _canDJump():
+	#	usedDoubleJump = true
+	#	velocity.y = jumpSpeed
+	#	action.emit(Data.action.JUMP)
 
 func handleHorizontalSpeed(newVel:float)->void:
 	if not switchJumpTime >= 0.2:

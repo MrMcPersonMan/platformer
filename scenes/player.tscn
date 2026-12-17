@@ -48,7 +48,7 @@ _data = {
 &"RESET": SubResource("Animation_qlg0r")
 }
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=969055495 node_paths=PackedStringArray("physics", "health", "animator", "camera")]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=969055495 node_paths=PackedStringArray("physics", "health", "animator", "camera", "input")]
 process_mode = 1
 floor_stop_on_slope = false
 floor_constant_speed = true
@@ -58,6 +58,10 @@ physics = NodePath("physicsState")
 health = NodePath("health system")
 animator = NodePath("AnimationPlayer")
 camera = NodePath("Camera2D")
+input = NodePath("input")
+
+[node name="input" type="Node" parent="." unique_id=1757595356]
+script = ExtResource("9_d2wvv")
 
 [node name="physicsState" type="Node" parent="." unique_id=212146882 node_paths=PackedStringArray("body", "currentState")]
 script = ExtResource("2_qhqgy")
@@ -79,9 +83,6 @@ collisionShape = NodePath("../Area2D")
 
 [node name="abilities" type="Node" parent="." unique_id=2052569670]
 script = ExtResource("4_dqkch")
-
-[node name="input" type="Node" parent="." unique_id=1757595356]
-script = ExtResource("9_d2wvv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=958610098]
 shape = SubResource("CircleShape2D_hqtel")

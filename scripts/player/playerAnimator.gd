@@ -19,9 +19,8 @@ func animatePlayer(data:PlayerData):
 func _process(_delta: float) -> void:
 	pass
 
-func runAction(action:Data.action):
-	if action == Data.action.jump:
-		return
+func runAction(_action:Data.action):
+	pass
 
 func calulateTransform(normal:Vector2,velocity:Vector2)->Transform2D:
 	var rotNormal:Vector2 = Vector2(normal.y,-normal.x)
